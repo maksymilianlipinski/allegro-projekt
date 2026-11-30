@@ -4,51 +4,51 @@ import './App.css'
 const products = [
   {
     id: 1,
-    name: 'Słuchawki bezprzewodowe JBL Tune 770NC',
+    nazwa: 'Słuchawki bezprzewodowe JBL Tune 770NC',
     Cena: 249,
     staraCena: 329,
-    rating: '4,9',
-    reviews: 284,
-    delivery: 'jutro',
-    category: 'Elektronika',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85',
-    badge: 'Bestseller',
+    ocena: '4,9',
+    liczbaOpinii: 284,
+    dostawa: 'jutro',
+    kategoria: 'Elektronika',
+    zdjecie: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85',
+    etykieta: 'Bestseller',
   },
   {
     id: 2,
-    name: 'Zegarek minimalistyczny Classic',
+    nazwa: 'Zegarek minimalistyczny Klasyczny',
     Cena: 189,
     staraCena: null,
-    rating: '4,8',
-    reviews: 96,
-    delivery: 'jutro',
-    category: 'Moda',
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85',
-    badge: 'Okazja',
+    ocena: '4,8',
+    liczbaOpinii: 96,
+    dostawa: 'jutro',
+    kategoria: 'Moda',
+    zdjecie: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85',
+    etykieta: 'Okazja',
   },
   {
     id: 3,
-    name: 'Sneakersy miejskie — edycja everyday',
+    nazwa: 'Sneakersy miejskie — na co dzień',
     Cena: 219,
     staraCena: 279,
-    rating: '4,7',
-    reviews: 152,
-    delivery: 'śr. 3 gru.',
-    category: 'Moda',
-    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',
-    badge: null,
+    ocena: '4,7',
+    liczbaOpinii: 152,
+    dostawa: 'śr. 3 gru.',
+    kategoria: 'Moda',
+    zdjecie: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',
+    etykieta: null,
   },
   {
     id: 4,
-    name: 'Lampa stołowa z naturalnym abażurem',
+    nazwa: 'Lampa stołowa z naturalnym abażurem',
     Cena: 159,
     staraCena: null,
-    rating: '5,0',
-    reviews: 41,
-    delivery: 'jutro',
-    category: 'Dom i ogród',
-    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85',
-    badge: 'Nowość',
+    ocena: '5,0',
+    liczbaOpinii: 41,
+    dostawa: 'jutro',
+    kategoria: 'Dom i ogród',
+    zdjecie: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85',
+    etykieta: 'Nowość',
   },
 ]
 
@@ -59,7 +59,6 @@ function Icon({ name, size = 20 }) {
     search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
     cart: <><path d="M3 3h2l2.4 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></>,
     user: <><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
-    heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />,
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
     check: <path d="m5 12 4 4L19 6" />,
     plus: <><path d="M12 5v14" /><path d="M5 12h14" /></>,
@@ -86,7 +85,7 @@ function App() {
   const filteredProducts = useMemo(() => {
     const searchTerm = `${query} ${activeCategory}`.trim().toLocaleLowerCase('pl')
     if (!searchTerm) return products
-    return products.filter((product) => `${product.name} ${product.category}`.toLocaleLowerCase('pl').includes(searchTerm))
+    return products.filter((product) => `${product.nazwa} ${product.kategoria}`.toLocaleLowerCase('pl').includes(searchTerm))
   }, [query, activeCategory])
 
   function addToCart(product) {
@@ -110,8 +109,7 @@ function App() {
 
   return (
     <div className="shop-shell">
-      <div className="topline"><div className="topline-inner"><span>Zakupy, które mają sens.</span><div><a href="#benefits">Strefa marek</a><a href="#benefits">Pomoc</a><button type="button" onClick={() => setView('cart')}>Moje Allegro</button></div></div></div>
-
+      
       <header className="site-header">
         <div className="header-main">
           <button type="button" className="wordmark" onClick={showHome} aria-label="Allegro, strona główna">allegro<span>.</span></button>
@@ -122,7 +120,6 @@ function App() {
           </form>
           <div className="header-actions">
             <button type="button" className="header-action account-action"><Icon name="user" /><span>Moje konto</span></button>
-            <button type="button" className="header-action"><Icon name="heart" /><span>Ulubione</span></button>
             <button type="button" className={`header-action cart-action ${view === 'cart' ? 'selected' : ''}`} onClick={() => setView('cart')} aria-label={`Koszyk, ${cartCount} produktów`}><span className="cart-icon"><Icon name="cart" />{cartCount > 0 && <b>{cartCount}</b>}</span><span>Koszyk</span></button>
           </div>
         </div>
@@ -145,7 +142,7 @@ function App() {
               <div className="hero-art" aria-label="Słuchawki na tle kolorowej kompozycji">
                 <div className="hero-sun" />
                 <div className="hero-orbit" />
-                <img src={products[0].image} alt="Słuchawki JBL" />
+                <img src={products[0].zdjecie} alt="Słuchawki JBL" />
                 <span className="hero-price">od <strong>249 zł</strong></span>
               </div>
               <div className="hero-pagination"><span className="current" /><span /><span /><span /></div>
@@ -161,10 +158,9 @@ function App() {
             <section className="product-section" id="oferty">
               <div className="section-heading"><div><span className="section-kicker">WYBRANE DLA CIEBIE</span><h2>{activeCategory || (query ? `Wyniki dla: ${query}` : 'Odkryj dobre okazje')}</h2></div><button type="button" className="see-all" onClick={() => { setQuery(''); setActiveCategory('') }}>Zobacz wszystkie <Icon name="arrow" size={17} /></button></div>
               {filteredProducts.length ? <div className="product-grid">{filteredProducts.map((product) => <article className="product-card" key={product.id}>
-                <button type="button" className="favorite-button" aria-label={`Dodaj ${product.name} do ulubionych`}><Icon name="heart" size={19} /></button>
-                {product.badge && <span className="product-badge">{product.badge}</span>}
-                <button type="button" className="product-image" onClick={() => addToCart(product)} aria-label={`Dodaj ${product.name} do koszyka`}><img src={product.image} alt={product.name} loading="lazy" /></button>
-                <div className="product-info"><p className="product-title">{product.name}</p><p className="rating"><span>★</span> {product.rating} <small>({product.reviews})</small></p><div className="price-line"><strong>{product.Cena.toFixed(2).replace('.', ',')} zł</strong>{product.staraCena && <del>{product.staraCena.toFixed(2).replace('.', ',')} zł</del>}</div><p className="delivery"><span /> Dostawa {product.delivery}</p><button type="button" className="add-button" onClick={() => addToCart(product)}>Dodaj do koszyka <Icon name="plus" size={17} /></button></div>
+                {product.etykieta && <span className="product-badge">{product.etykieta}</span>}
+                <button type="button" className="product-image" onClick={() => addToCart(product)} aria-label={`Dodaj ${product.nazwa} do koszyka`}><img src={product.zdjecie} alt={product.nazwa} loading="lazy" /></button>
+                <div className="product-info"><p className="product-title">{product.nazwa}</p><p className="rating"><span>★</span> {product.ocena} <small>({product.liczbaOpinii})</small></p><div className="price-line"><strong>{product.Cena.toFixed(2).replace('.', ',')} zł</strong>{product.staraCena && <del>{product.staraCena.toFixed(2).replace('.', ',')} zł</del>}</div><p className="delivery"><span /> Dostawa {product.dostawa}</p><button type="button" className="add-button" onClick={() => addToCart(product)}>Dodaj do koszyka <Icon name="plus" size={17} /></button></div>
               </article>)}</div> : <div className="no-results"><strong>Nie znaleźliśmy takich produktów</strong><span>Spróbuj wpisać inną nazwę lub sprawdź nasze kategorie.</span><button type="button" onClick={() => { setQuery(''); setActiveCategory('') }}>Wyczyść wyszukiwanie</button></div>}
             </section>
           </>
@@ -172,7 +168,7 @@ function App() {
           <section className="cart-page">
             <div className="cart-title-row"><div><span className="section-kicker">TWOJE ZAKUPY</span><h1>Koszyk <span>({cartCount})</span></h1></div><button type="button" className="continue-shopping" onClick={showHome}><span>←</span> Wróć do zakupów</button></div>
             {cart.length === 0 ? <div className="empty-cart"><div className="empty-cart-icon"><Icon name="cart" size={38} /></div><h2>Twój koszyk czeka na zakupy</h2><p>Dodaj do niego to, co wpadło Ci w oko.</p><button type="button" className="primary-button" onClick={showHome}>Przejdź do strony głównej <Icon name="arrow" size={18} /></button></div> : <div className="cart-layout">
-              <div className="cart-items"><div className="cart-items-heading"><strong>Produkty</strong><span>Wysyłka z Polski</span></div>{cart.map((item) => <article className="cart-item" key={item.id}><img src={item.image} alt={item.name} /><div className="cart-item-details"><strong>{item.name}</strong><span className="seller-name">Sprzedaje: sklep oficjalny</span><span className="delivery cart-delivery"><span /> Dostawa {item.delivery}</span></div><div className="quantity-control"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label="Zmniejsz ilość"><Icon name="minus" size={15} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label="Zwiększ ilość"><Icon name="plus" size={15} /></button></div><strong className="cart-item-price">{(item.Cena * item.quantity).toFixed(2).replace('.', ',')} zł</strong><button className="remove-item" type="button" onClick={() => setCart((items) => items.filter((product) => product.id !== item.id))} aria-label={`Usuń ${item.name}`}><Icon name="trash" size={18} /></button></article>)}</div>
+              <div className="cart-items"><div className="cart-items-heading"><strong>Produkty</strong><span>Wysyłka z Polski</span></div>{cart.map((item) => <article className="cart-item" key={item.id}><img src={item.zdjecie} alt={item.nazwa} /><div className="cart-item-details"><strong>{item.nazwa}</strong><span className="seller-name">Sprzedaje: sklep oficjalny</span><span className="delivery cart-delivery"><span /> Dostawa {item.dostawa}</span></div><div className="quantity-control"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label="Zmniejsz ilość"><Icon name="minus" size={15} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label="Zwiększ ilość"><Icon name="plus" size={15} /></button></div><strong className="cart-item-price">{(item.Cena * item.quantity).toFixed(2).replace('.', ',')} zł</strong><button className="remove-item" type="button" onClick={() => setCart((items) => items.filter((product) => product.id !== item.id))} aria-label={`Usuń ${item.nazwa}`}><Icon name="trash" size={18} /></button></article>)}</div>
               <aside className="order-summary"><h2>Podsumowanie</h2><div className="summary-row"><span>Wartość produktów</span><span>{cartTotal.toFixed(2).replace('.', ',')} zł</span></div><div className="summary-row"><span>Dostawa</span><span className="free-delivery">za darmo</span></div><div className="summary-total"><span>Do zapłaty</span><strong>{cartTotal.toFixed(2).replace('.', ',')} zł</strong></div><button type="button" className="checkout-button">Dostawa i płatność <Icon name="arrow" size={18} /></button><p className="secure-note"><Icon name="check" size={15} /> Bezpieczne zakupy z Allegro</p></aside>
             </div>}
           </section>
