@@ -1,9 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
+  --brand: #176b5b;
+  --brand-hover: #105447;
+  --brand-soft: #e5f1ed;
+  --coral: #d96f58;
+  --gold: #e7b849;
+  --page-bg: #f5f6f2;
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   color: #30363a;
-  background: #f6f7f8;
+  background: var(--page-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -15,4 +21,4 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #1675b8; outline-offset: 3px; }
-::selection { color: #fff; background: #e84b18; }
+::selection { color: #fff; background: var(--brand); }

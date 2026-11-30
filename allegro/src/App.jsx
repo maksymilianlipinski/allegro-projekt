@@ -5,6 +5,7 @@ const products = [
   {
     id: 1,
     nazwa: 'Słuchawki bezprzewodowe JBL Tune 770NC',
+    opis: 'Wygodne słuchawki nauszne z aktywną redukcją hałasu. Długi czas pracy na baterii i miękkie nauszniki sprawdzą się w podróży, pracy i podczas słuchania muzyki.',
     Cena: 249,
     staraCena: 329,
     ocena: '4,9',
@@ -17,6 +18,7 @@ const products = [
   {
     id: 2,
     nazwa: 'Zegarek minimalistyczny Klasyczny',
+    opis: 'Ponadczasowy zegarek z czytelną tarczą i wygodnym paskiem. Prosty design pasuje zarówno do codziennych ubrań, jak i bardziej eleganckich okazji.',
     Cena: 189,
     staraCena: null,
     ocena: '4,8',
@@ -29,6 +31,7 @@ const products = [
   {
     id: 3,
     nazwa: 'Sneakersy miejskie — na co dzień',
+    opis: 'Lekkie sneakersy do codziennego noszenia. Uniwersalny fason łatwo połączyć z ulubionymi ubraniami, a miękka wkładka zapewnia komfort podczas spacerów.',
     Cena: 219,
     staraCena: 279,
     ocena: '4,7',
@@ -41,6 +44,7 @@ const products = [
   {
     id: 4,
     nazwa: 'Lampa stołowa z naturalnym abażurem',
+    opis: 'Lampa stołowa z abażurem inspirowanym naturalnymi materiałami. Daje przyjemne, rozproszone światło i dobrze sprawdzi się na stoliku nocnym lub biurku.',
     Cena: 159,
     staraCena: null,
     ocena: '5,0',
@@ -76,6 +80,7 @@ function Icon({ name, size = 20 }) {
 
 function App() {
   const [view, setView] = useState('home')
+  const [selectedProduct, setSelectedProduct] = useState(null)
   const [cart, setCart] = useState([])
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('')
@@ -105,6 +110,12 @@ function App() {
   function showHome() {
     setView('home')
     setActiveCategory('')
+  }
+
+  function openProduct(product) {
+    setSelectedProduct(product)
+    setView('product')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -159,11 +170,29 @@ function App() {
               <div className="section-heading"><div><span className="section-kicker">WYBRANE DLA CIEBIE</span><h2>{activeCategory || (query ? `Wyniki dla: ${query}` : 'Odkryj dobre okazje')}</h2></div><button type="button" className="see-all" onClick={() => { setQuery(''); setActiveCategory('') }}>Zobacz wszystkie <Icon name="arrow" size={17} /></button></div>
               {filteredProducts.length ? <div className="product-grid">{filteredProducts.map((product) => <article className="product-card" key={product.id}>
                 {product.etykieta && <span className="product-badge">{product.etykieta}</span>}
-                <button type="button" className="product-image" onClick={() => addToCart(product)} aria-label={`Dodaj ${product.nazwa} do koszyka`}><img src={product.zdjecie} alt={product.nazwa} loading="lazy" /></button>
-                <div className="product-info"><p className="product-title">{product.nazwa}</p><p className="rating"><span>★</span> {product.ocena} <small>({product.liczbaOpinii})</small></p><div className="price-line"><strong>{product.Cena.toFixed(2).replace('.', ',')} zł</strong>{product.staraCena && <del>{product.staraCena.toFixed(2).replace('.', ',')} zł</del>}</div><p className="delivery"><span /> Dostawa {product.dostawa}</p><button type="button" className="add-button" onClick={() => addToCart(product)}>Dodaj do koszyka <Icon name="plus" size={17} /></button></div>
+                <button type="button" className="product-image" onClick={() => openProduct(product)} aria-label={`Zobacz produkt: ${product.nazwa}`}><img src={product.zdjecie} alt={product.nazwa} loading="lazy" /></button>
+                <div className="product-info"><button type="button" className="product-title-button" onClick={() => openProduct(product)}>{product.nazwa}</button><p className="rating"><span>★</span> {product.ocena} <small>({product.liczbaOpinii})</small></p><div className="price-line"><strong>{product.Cena.toFixed(2).replace('.', ',')} zł</strong>{product.staraCena && <del>{product.staraCena.toFixed(2).replace('.', ',')} zł</del>}</div><p className="delivery"><span /> Dostawa {product.dostawa}</p><button type="button" className="add-button" onClick={() => addToCart(product)}>Dodaj do koszyka <Icon name="plus" size={17} /></button></div>
               </article>)}</div> : <div className="no-results"><strong>Nie znaleźliśmy takich produktów</strong><span>Spróbuj wpisać inną nazwę lub sprawdź nasze kategorie.</span><button type="button" onClick={() => { setQuery(''); setActiveCategory('') }}>Wyczyść wyszukiwanie</button></div>}
             </section>
           </>
+        ) : view === 'product' && selectedProduct ? (
+          <section className="product-detail">
+            <div className="detail-breadcrumb"><button type="button" onClick={showHome}>Strona główna</button><span>/</span><button type="button" onClick={() => { setActiveCategory(selectedProduct.kategoria); setView('home') }}>{selectedProduct.kategoria}</button><span>/</span><span>{selectedProduct.nazwa}</span></div>
+            <div className="detail-layout">
+              <div className="detail-image"><img src={selectedProduct.zdjecie} alt={selectedProduct.nazwa} /></div>
+              <div className="detail-copy">
+                {selectedProduct.etykieta && <span className="product-badge detail-badge">{selectedProduct.etykieta}</span>}
+                <span className="section-kicker">{selectedProduct.kategoria.toLocaleUpperCase('pl')}</span>
+                <h1>{selectedProduct.nazwa}</h1>
+                <p className="rating"><span>★</span> {selectedProduct.ocena} <small>({selectedProduct.liczbaOpinii} opinii)</small></p>
+                <div className="detail-price"><strong>{selectedProduct.Cena.toFixed(2).replace('.', ',')} zł</strong>{selectedProduct.staraCena && <del>{selectedProduct.staraCena.toFixed(2).replace('.', ',')} zł</del>}</div>
+                <p className="detail-description">{selectedProduct.opis}</p>
+                <p className="detail-delivery"><span /> Dostawa {selectedProduct.dostawa}</p>
+                <button type="button" className="detail-add-button" onClick={() => addToCart(selectedProduct)}>Dodaj do koszyka <Icon name="cart" size={19} /></button>
+                <button type="button" className="detail-back-button" onClick={showHome}>← Wróć do ofert</button>
+              </div>
+            </div>
+          </section>
         ) : (
           <section className="cart-page">
             <div className="cart-title-row"><div><span className="section-kicker">TWOJE ZAKUPY</span><h1>Koszyk <span>({cartCount})</span></h1></div><button type="button" className="continue-shopping" onClick={showHome}><span>←</span> Wróć do zakupów</button></div>
