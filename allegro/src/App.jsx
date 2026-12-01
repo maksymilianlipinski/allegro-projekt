@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import kubekTermiczny from '../kubek-termiczny.jpg'
 import './App.css'
 
 const products = [
@@ -77,7 +78,7 @@ const products = [
     liczbaOpinii: 127,
     dostawa: 'jutro',
     kategoria: 'Dom i ogród',
-    zdjecie: 'https://images.unsplash.com/photo-1517256673644-36ad11246d21?auto=format&fit=crop&w=700&q=85',
+    zdjecie: kubekTermiczny,
     etykieta: null,
   },
   {
