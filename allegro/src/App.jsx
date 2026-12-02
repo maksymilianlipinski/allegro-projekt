@@ -100,7 +100,7 @@ const products = [
     opis: 'Codzienny zestaw do pielęgnacji twarzy z delikatnymi kosmetykami do oczyszczania i nawilżania. Dobry pomysł na odświeżenie porannej rutyny.',
     Cena: 89,
     staraCena: null,
-    ocena: '4,8',
+    ocena: '2,5',
     liczbaOpinii: 64,
     dostawa: 'jutro',
     kategoria: 'Uroda',
