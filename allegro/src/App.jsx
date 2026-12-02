@@ -85,7 +85,7 @@ const products = [
     id: 7,
     nazwa: 'Plecak miejski z kieszenią na laptopa',
     opis: 'Lekki plecak na co dzień z wygodnymi, regulowanymi szelkami i osobną przegrodą na laptopa. Pomieści najpotrzebniejsze rzeczy do pracy lub na uczelnię.',
-    Cena: 139,
+    Cena: 339,
     staraCena: 179,
     ocena: '4,7',
     liczbaOpinii: 83,
